@@ -21,7 +21,7 @@ body{font-family:'Segoe UI',system-ui,Arial,Helvetica,sans-serif;color:#1e293b;m
 .blob.b4{width:380px;height:380px;background:#d97706;bottom:-110px;right:12%;animation:float2 13s ease-in-out infinite reverse}
 @keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,30px)}}
 @keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(-35px,25px)}}
-/* ===== APP BAR (shared) ===== */
+/* ===== APP BAR ===== */
 .appbar{position:relative;z-index:5;height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;background:rgba(2,6,23,.5);border-bottom:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px)}
 .appbar-left{display:flex;align-items:center;gap:11px;color:#fff;min-width:0}
 .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(140deg,#fbbf24,#f43f5e);display:grid;place-items:center;font-weight:900;font-size:15px;color:#1e293b;flex-shrink:0}
@@ -35,7 +35,6 @@ body{font-family:'Segoe UI',system-ui,Arial,Helvetica,sans-serif;color:#1e293b;m
 .ab-btn:hover{background:rgba(255,255,255,.24)}
 .ab-btn.primary{background:#fbbf24;border-color:#fbbf24;color:#422006}
 .ab-btn.primary:hover{background:#fcd34d}
-.ab-btn.on{background:#fbbf24;border-color:#fbbf24;color:#422006}
 /* ================= VIEW 1 : BIG SCREEN ================= */
 .view-screen{position:relative;z-index:1;min-height:calc(100vh - 58px);display:flex;flex-direction:column;padding:18px 22px 14px;color:#fff}
 .screen-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
@@ -56,15 +55,10 @@ body{font-family:'Segoe UI',system-ui,Arial,Helvetica,sans-serif;color:#1e293b;m
 .houses-scroll::-webkit-scrollbar{height:10px}
 .houses-scroll::-webkit-scrollbar-track{background:rgba(255,255,255,.12);border-radius:999px}
 .houses-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.4);border-radius:999px}
-.day-body::-webkit-scrollbar,.layer-scroll::-webkit-scrollbar{height:10px}
-.day-body::-webkit-scrollbar-track{background:#f1f5f9;border-radius:999px}
-.day-body::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:999px}
 .houses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;width:100%;min-width:640px}
-.house{border-radius:24px;padding:20px 18px 17px;position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 22px 44px rgba(0,0,0,.35);transition:transform .35s ease;min-height:300px}
-/* NEW: entrance only on first build; afterwards cards animate via FLIP reorder */
+.house{border-radius:24px;padding:20px 18px 17px;position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 22px 44px rgba(0,0,0,.35);min-height:300px}
 .house.boot{animation:slideIn .6s ease both}
 @keyframes slideIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-.house:hover{transform:translateY(-6px)}
 .house::before{content:"";position:absolute;top:-66px;right:-48px;width:180px;height:180px;background:rgba(255,255,255,.18);border-radius:50%}
 .house::after{content:"";position:absolute;bottom:-76px;left:-38px;width:160px;height:160px;background:rgba(255,255,255,.12);border-radius:50%}
 .house.ruby{background:linear-gradient(160deg,#fb7185 0%,#e11d48 48%,#881337 100%)}
@@ -91,7 +85,6 @@ body{font-family:'Segoe UI',system-ui,Arial,Helvetica,sans-serif;color:#1e293b;m
 .bar{height:10px;background:rgba(255,255,255,.28);border-radius:999px;overflow:hidden;margin-top:13px;position:relative;z-index:1}
 .bar i{display:block;height:100%;background:#fff;border-radius:999px;transition:width .8s ease}
 .bar-label{font-size:11px;opacity:.9;margin-top:6px;position:relative;z-index:1;font-weight:600}
-/* NEW: live-change pop when a house's points change */
 @keyframes bumpNum{0%{transform:scale(1)}35%{transform:scale(1.22)}100%{transform:scale(1)}}
 @keyframes popMedal{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
 .house.bumped .points b{animation:bumpNum .8s cubic-bezier(.34,1.56,.64,1)}
@@ -169,7 +162,8 @@ tr.row-leading td:first-child{box-shadow:inset 5px 0 0 #c5a880}
 .type.individual{background:#dbeafe;color:#1e40af}
 .type.grouped{background:#d1fae5;color:#065f46}
 .del{border:none;background:none;color:#94a3b8;font-size:16px;padding:4px 8px;cursor:pointer;font-family:inherit}
-.del:hover{color:#b91c1c}
+.del:hover{color:#2563eb}
+.del.danger:hover{color:#b91c1c}
 .empty{padding:22px;text-align:center;color:#94a3b8;font-size:13.5px}
 .empty-add{border:1px dashed #cbd5e1;background:#f8fafc;color:#0b2a4a;font-weight:800;padding:9px 16px;border-radius:999px;font-family:inherit;font-size:12.5px;cursor:pointer;margin-top:10px}
 .empty-add:hover{background:#fffbeb;border-color:#c5a880}
@@ -201,10 +195,6 @@ label{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:upper
 .stat{background:#f8fafc;border:1px solid #eef2f7;border-radius:10px;padding:12px 6px}
 .stat b{font-size:22px;display:block;color:var(--navy)}
 .stat span{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;font-weight:800}
-.signatures{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;padding:24px 22px 20px;background:#fff;border-top:1px solid #e2e8f0;text-align:center}
-.sig .line{border-top:1px solid #334155;width:70%;margin:0 auto 7px}
-.sig b{font-size:13px;color:var(--navy);display:block}
-.sig span{font-size:11.5px;color:#64748b}
 .sheet-footer{padding:12px 22px;background:#f1f5f9;border-top:1px solid #e2e8f0;font-size:11.5px;color:#94a3b8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 /* ===== MODAL ===== */
 .modal{position:fixed;inset:0;background:rgba(2,6,23,.72);display:none;place-items:center;z-index:30;padding:18px;backdrop-filter:blur(6px)}
@@ -220,52 +210,15 @@ input:focus,select:focus{outline:2px solid var(--navy);background:#fff}
 .modal-actions{display:flex;gap:10px;margin-top:15px}
 .modal-actions button{flex:1;padding:12px;border-radius:9px;font-weight:800;font-size:13.5px;cursor:pointer;border:none;font-family:inherit}
 .modal-actions .save{background:var(--navy);color:#fff}
+.modal-actions .save:hover{background:#14365e}
 .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-80px);background:#fff;color:var(--navy);padding:12px 22px;border-radius:999px;font-weight:800;font-size:13.5px;box-shadow:0 14px 34px rgba(0,0,0,.35);transition:.35s;z-index:40}
 .toast.show{transform:translateX(-50%) translateY(0)}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:25}
-/* ===== NEW : LED / TV MODE (big display) ===== */
-body.led{overflow:hidden}
-body.led .appbar{display:none}
-body.led [contenteditable]{border-bottom-color:transparent}
-body.led .view-screen{height:100vh;min-height:100vh;padding:2.2vh 2vw 1.6vh}
-body.led .eyebrow{font-size:clamp(12px,1.1vw,16px)}
-body.led .screen-head h1{font-size:clamp(44px,6vw,88px)}
-body.led .school{font-size:clamp(17px,1.9vw,28px)}
-body.led .live{font-size:clamp(12px,1.1vw,16px);padding:10px 20px}
-body.led .clock{font-size:clamp(26px,3.2vw,52px)}
-body.led .day-pills{margin-top:2vh;gap:12px}
-body.led .day-pills button{font-size:clamp(15px,1.5vw,24px);padding:12px 30px}
-body.led .houses-label{font-size:clamp(13px,1.2vw,19px);margin:2vh 0 1.4vh}
-body.led .houses-scroll{flex:1;display:flex;overflow:hidden;padding-bottom:0}
-body.led .houses-scroll::-webkit-scrollbar{display:none}
-body.led .houses{flex:1;min-width:0;gap:1.6vw;align-content:stretch}
-body.led .house{padding:3vh 1.5vw 2.4vh;border-radius:28px}
-body.led .rank{font-size:clamp(58px,7vw,116px)}
-body.led .rank small{font-size:clamp(12px,1vw,16px)}
-body.led .badge{font-size:clamp(12px,1.1vw,17px);padding:9px 16px}
-body.led .initial{width:clamp(64px,6.4vw,104px);height:clamp(64px,6.4vw,104px);font-size:clamp(26px,2.8vw,44px);margin-top:2vh;border-width:3px}
-body.led .house h2{font-size:clamp(32px,3.8vw,62px)}
-body.led .motto{font-size:clamp(14px,1.4vw,22px)}
-body.led .points{padding-top:2vh}
-body.led .points b{font-size:clamp(80px,9.5vw,156px)}
-body.led .points span{font-size:clamp(12px,1.1vw,17px)}
-body.led .medals{margin-top:1.8vh;gap:10px}
-body.led .medals span{font-size:clamp(14px,1.4vw,22px);padding:9px 16px}
-body.led .bar{height:14px;margin-top:1.8vh}
-body.led .bar-label{font-size:clamp(13px,1.3vw,20px)}
-body.led .ticker{margin-top:2vh;padding:2vh 2vw;border-radius:22px}
-body.led .ticker .left{font-size:clamp(17px,2vw,32px)}
-body.led .ticker .right{font-size:clamp(14px,1.5vw,24px)}
-.led-exit{position:fixed;top:14px;right:16px;z-index:60;display:none;align-items:center;gap:10px}
-body.led .led-exit{display:flex}
-.led-tag{font-size:10px;font-weight:900;letter-spacing:.2em;color:#fff;background:rgba(2,6,23,.5);border:1px solid rgba(255,255,255,.3);padding:7px 12px;border-radius:999px;opacity:.4}
-.led-exit button{background:rgba(2,6,23,.55);color:#fff;border:1px solid rgba(255,255,255,.35);padding:9px 15px;border-radius:999px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;letter-spacing:.04em;opacity:.3;transition:.25s;backdrop-filter:blur(8px)}
-.led-exit button:hover{opacity:1;background:rgba(255,255,255,.2)}
 @media(max-width:900px){.sheet-body{grid-template-columns:1fr}.screen-head{flex-direction:column;align-items:flex-start}.screen-right{flex-direction:row;align-items:center;width:100%;justify-content:space-between}}
-@media(max-width:560px){.form-grid{grid-template-columns:1fr}.signatures{grid-template-columns:1fr}.vs-btn{padding:7px 10px;font-size:11.5px}.ab-btn{padding:8px 10px;font-size:11px}.appbar-left span{display:none}}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}.vs-btn{padding:7px 10px;font-size:11.5px}.ab-btn{padding:8px 10px;font-size:11px}.appbar-left span{display:none}}
 @media print{
  body{background:#fff!important;animation:none;overflow:visible!important;min-height:auto}
- .bg-blobs,.appbar,.view-screen,.modal,.toast,#confetti,.no-print,.del,.sheet-actions,.led-exit,.empty-add{display:none!important}
+ .bg-blobs,.appbar,.view-screen,.modal,.toast,#confetti,.no-print,.del,.sheet-actions,.empty-add{display:none!important}
  .view-table{display:block!important;padding:0}
  .sheet{max-width:none;border:none;border-radius:0;margin:0;box-shadow:none;background:#fff}
  .card,.day-card{box-shadow:none;break-inside:avoid}
@@ -277,7 +230,7 @@ body.led .led-exit{display:flex}
 <div class="bg-blobs"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
 <canvas id="confetti"></canvas>
 
-<!-- ===== SHARED APP BAR ===== -->
+<!-- ===== APP BAR ===== -->
 <header class="appbar no-print">
  <div class="appbar-left">
   <div class="logo">SM</div>
@@ -288,18 +241,10 @@ body.led .led-exit{display:flex}
    <button class="vs-btn active" id="btnScreen" onclick="setView('screen')">Big Screen View</button>
    <button class="vs-btn" id="btnTable" onclick="setView('table')">Scoreboard Table View</button>
   </div>
-  <button class="ab-btn" id="btnLED" onclick="setLED(!document.body.classList.contains('led'))" title="Big-display mode — press L">LED / TV</button>
   <button class="ab-btn primary" onclick="openModal()">+ Add Result</button>
   <button class="ab-btn" onclick="toggleFullscreen()">Fullscreen</button>
  </div>
 </header>
-
-<!-- NEW: floating controls visible only in LED mode -->
-<div class="led-exit no-print">
- <span class="led-tag">LED MODE</span>
- <button onclick="toggleFullscreen()">⛶ Fullscreen</button>
- <button onclick="setLED(false)">✕ Exit LED (press L)</button>
-</div>
 
 <!-- ===== VIEW 1 : BIG SCREEN ===== -->
 <section class="view view-screen" id="viewScreen">
@@ -407,11 +352,6 @@ body.led .led-exit{display:flex}
     </div>
    </div>
   </div>
-  <div class="signatures">
-   <div class="sig"><div class="line"></div><b>Sourabh Suneja</b><span>Technical Coordinator</span></div>
-   <div class="sig"><div class="line"></div><b>Kajal Jha &amp; Ritu Das</b><span>Activity Coordinators</span></div>
-   <div class="sig"><div class="line"></div><b>Mrs. Savita Devi</b><span>Principal</span></div>
-  </div>
   <div class="sheet-footer">
    <span>Official Scoreboard — Annual Sports Meet &nbsp;•&nbsp; Live-synced across all open tabs</span>
    <span>Prepared for approval &amp; house display</span>
@@ -419,11 +359,11 @@ body.led .led-exit{display:flex}
  </div>
 </section>
 
-<!-- ===== SHARED MODAL : add / edit result ===== -->
+<!-- ===== MODAL : add / edit result ===== -->
 <div class="modal" id="modal">
  <div class="modal-box">
   <h3 id="modalTitle">Add Event Result</h3>
-  <div class="sub">Pick an event from the list — <b>Day, Type &amp; points auto-fill</b> (you can still change them). Every open tab / LED screen updates <b>live</b> the moment you save. For <b>Individual</b> games the 1st-place student name is required.</div>
+  <div class="sub">Pick an event from the list — <b>Day, Type &amp; points auto-fill</b> (you can still change them). Every open tab updates <b>live</b> the moment you save. For <b>Individual</b> games the 1st-place student name is required.</div>
   <div class="form-grid">
    <div class="full"><label>Event — pick from list</label><select id="evPreset" onchange="onPreset()"></select></div>
    <div class="full"><label>Event Name (auto-filled, editable)</label><input id="evName" placeholder="Or type a custom event name"></div>
@@ -461,7 +401,6 @@ const HOUSES=[
 ];
 const H=id=>HOUSES.find(h=>h.id===id);
 
-/* NEW: preset event library — just select, no typing */
 const PRESETS=[
  {g:'Opening',n:'March Past',t:'grouped',d:'day1'},
  {g:'Track — Boys',n:'50m Dash (Boys)',t:'individual',d:'day1'},
@@ -521,19 +460,14 @@ const SAMPLE=[
 ];
 
 /* ================= STATE ================= */
-const LS_KEY='sportsmeet_combined_v6', PING_KEY='sportsmeet_ping_v6';
-let filter='all', events=[], lastLeader=null, editingIndex=null, prevHouseStats=null;
-let lastRaw=null, lastPing=null;
+const LS_KEY='sportsmeet_combined_v6',PING_KEY='sportsmeet_ping_v6';
+let filter='all',events=[],lastLeader=null,editingIndex=null,prevHouseStats=null,lastRaw=null,lastPing=null;
 
-/* NEW: live cross-tab sync — BroadcastChannel (instant) + storage events + safety poll */
+/* live cross-tab sync: BroadcastChannel + storage events + safety poll */
 const bc=('BroadcastChannel' in window)?new BroadcastChannel('sportsmeet_sync_v6'):null;
 
 function save(){const s=JSON.stringify(events);try{localStorage.setItem(LS_KEY,s)}catch(e){}lastRaw=s;}
-function writePing(c){
- const s=JSON.stringify({ts:Date.now(),c:!!c});
- try{localStorage.setItem(PING_KEY,s)}catch(e){}
- lastPing=s;return s;
-}
+function writePing(c){const s=JSON.stringify({ts:Date.now(),c:!!c});try{localStorage.setItem(PING_KEY,s)}catch(e){}lastPing=s;return s;}
 function load(){
  const keys=[LS_KEY,'sportsmeet_combined_v5','formal_scoreboard_v4','lively_scoreboard_v3'];
  for(const k of keys){
@@ -543,24 +477,20 @@ function load(){
  events=JSON.parse(JSON.stringify(SAMPLE));
 }
 
-/* every mutation goes through here: save → render → broadcast to other tabs */
 function persist(celebrate,msg){
- save();
- render();
+ save();render();
  const pingStr=writePing(celebrate);
  if(bc){try{bc.postMessage({t:'sync',events,pingStr})}catch(e){}}
  if(celebrate)confettiBurst();
  if(msg)showToast(msg);
 }
 
-/* receiving from another tab — full animation here too (FLIP reorder + count-up + confetti) */
 if(bc){
  bc.onmessage=e=>{
   const m=e.data;
   if(!m||typeof m!=='object')return;
   if(m.t==='sync'&&Array.isArray(m.events)){
-   events=m.events;
-   lastRaw=JSON.stringify(m.events);
+   events=m.events;lastRaw=JSON.stringify(m.events);
    if(typeof m.pingStr==='string')lastPing=m.pingStr;
    render();
    let c=false;try{c=!!JSON.parse(m.pingStr).c}catch(_){}
@@ -582,15 +512,13 @@ window.addEventListener('storage',e=>{
   }
  }catch(_){}
 });
-/* safety poll: guarantees sync even if the above events don't fire (e.g. file:// pages) */
 setInterval(()=>{
  try{
   const raw=localStorage.getItem(LS_KEY);
   if(raw&&raw!==lastRaw){events=JSON.parse(raw);lastRaw=raw;render();}
   const p=localStorage.getItem(PING_KEY);
   if(p&&p!==lastPing){
-   lastPing=p;
-   let c=false;try{c=!!JSON.parse(p).c}catch(_){}
+   lastPing=p;let c=false;try{c=!!JSON.parse(p).c}catch(_){}
    if(c)confettiBurst();
    showToast('Live sync — updated from another tab');
   }
@@ -624,7 +552,6 @@ function winnerCell(houseId,studentName,type){
  return `<div class="winner"><div class="student">${name}</div><span class="house-tag ${houseId}">${h.name} House</span></div>`;
 }
 
-/* NEW: smooth count-up for point numbers */
 function tween(el,from,to,dur=800){
  if(!el)return;
  from=+from||0;to=+to||0;
@@ -652,12 +579,11 @@ function renderHouses(sorted,stats,max){
    <div class="initial">${h.initial}</div>
    <h2>${h.name} House</h2><div class="motto">${h.motto}</div>
    <div class="points"><b>${s.pts}</b><span>Points</span></div>
-   <div class="medals"><span>Gold: ${s.g}</span><span>Silver: ${s.s}</span><span>Bronze: ${s.b}</span></div>
+   <div class="medals"><span>🥇 ${s.g}</span><span>🥈 ${s.s}</span><span>🥉 ${s.b}</span></div>
    <div class="bar"><i style="width:${pct}%"></i></div>
    <div class="bar-label">${pct}% of leading house</div>
   </div>`;
  }).join('');
- /* live change effects: pop + count-up + bar re-animation */
  [...wrap.children].forEach(el=>{
   const id=el.dataset.house,s=stats[id],prev=prevHouseStats&&prevHouseStats[id];
   if(!prev)return;
@@ -672,11 +598,10 @@ function renderHouses(sorted,stats,max){
    }
   }
  });
- /* FLIP: cards physically slide to their new rank position */
  requestAnimationFrame(()=>{
   [...wrap.children].forEach(el=>{
    const r0=oldRects.get(el.dataset.house);
-   if(!r0||!r0.width)return; /* was hidden — skip */
+   if(!r0||!r0.width)return;
    const r1=el.getBoundingClientRect();
    const dx=r0.left-r1.left,dy=r0.top-r1.top;
    if(Math.abs(dx)<2&&Math.abs(dy)<2)return;
@@ -713,7 +638,7 @@ function render(){
   return `<tr class="row-${h.id}${i===0&&s.pts>0?' row-leading':''}">
    <td><b>${i+1}</b>${i===0&&s.pts>0?' — Leading':''}</td>
    <td><div class="house-cell"><span class="dot ${h.id}">${h.initial}</span>${h.name} House</div></td>
-   <td class="num">${s.g}</td><td class="num">${s.s}</td><td class="num">${s.b}</td>
+   <td class="num">${s.g?'🥇 '+s.g:'—'}</td><td class="num">${s.s?'🥈 '+s.s:'—'}</td><td class="num">${s.b?'🥉 '+s.b:'—'}</td>
    <td class="num" style="font-size:16px;color:var(--navy)">${s.pts}</td>
    <td><div class="progress"><i style="width:${pct}%"></i></div></td>
   </tr>`;
@@ -736,7 +661,7 @@ function render(){
   }
   const st=calc(l);
   el.innerHTML=`<table>
-   <thead><tr><th>Event</th><th>Type</th><th>1st Place</th><th>2nd Place</th><th>3rd Place</th><th class="num">Points</th><th class="no-print">Actions</th></tr></thead>
+   <thead><tr><th>Event</th><th>Type</th><th>1st Place 🥇</th><th>2nd Place 🥈</th><th>3rd Place 🥉</th><th class="num">Points</th><th class="no-print">Actions</th></tr></thead>
    <tbody>${l.map(ev=>{const idx=events.indexOf(ev);return `<tr${ev.first?` class="row-${ev.first}"`:''}>
     <td style="font-weight:700;min-width:160px">${esc(ev.name)}</td>
     <td><span class="type ${ev.type}">${ev.type}</span></td>
@@ -746,7 +671,7 @@ function render(){
     <td class="num">${ev.p1} / ${ev.p2} / ${ev.p3}</td>
     <td class="no-print" style="white-space:nowrap">
      <button class="del" onclick="editEvent(${idx})" title="Edit this result">✎</button>
-     <button class="del" onclick="delEvent(${idx})" title="Delete this result">×</button>
+     <button class="del danger" onclick="delEvent(${idx})" title="Delete this result">×</button>
     </td>
    </tr>`}).join('')}</tbody></table>
    <div class="day-total">Day ${day.slice(-1)} Totals &nbsp;—&nbsp; Ruby: <b>${st.ruby.pts}</b> &nbsp;•&nbsp; Emerald: <b>${st.emerald.pts}</b> &nbsp;•&nbsp; Topaz: <b>${st.topaz.pts}</b> &nbsp;•&nbsp; Sapphire: <b>${st.sapphire.pts}</b></div>`;
@@ -759,7 +684,7 @@ function render(){
  prevHouseStats={};HOUSES.forEach(h=>prevHouseStats[h.id]={pts:stats[h.id].pts});
 }
 
-/* ================= VIEWS / LED ================= */
+/* ================= VIEWS ================= */
 function setView(v){
  document.body.dataset.view=v;
  document.getElementById('btnScreen').classList.toggle('active',v==='screen');
@@ -771,24 +696,12 @@ function setFilter(f){
  document.querySelectorAll('#dayPills button,#tabsTable .tab').forEach(b=>b.classList.toggle('active',b.dataset.f===f));
  render();
 }
-function setLED(on){
- on=!!on;
- document.body.classList.toggle('led',on);
- document.getElementById('btnLED').classList.toggle('on',on);
- if(on){
-  if(document.body.dataset.view!=='screen')setView('screen');
-  try{history.replaceState(null,'',location.pathname+location.search+'#led')}catch(e){location.hash='#led'}
-  showToast('LED mode on — tip: open this page with #led to start here automatically');
- }else{
-  if(location.hash==='#led'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
- }
-}
 function toggleFullscreen(){
  if(!document.fullscreenElement){document.documentElement.requestFullscreen().catch(()=>{})}
  else document.exitFullscreen();
 }
 
-/* ================= MODAL (add + edit) ================= */
+/* ================= MODAL ================= */
 function fillSelects(){
  const o=HOUSES.map(h=>`<option value="${h.id}">${h.name} House</option>`).join(''),n='<option value="">NIL</option>';
  document.getElementById('ev1').innerHTML=o;
@@ -889,7 +802,7 @@ function saveEvent(){
   third:document.getElementById('ev3').value,s3:document.getElementById('s3').value.trim(),
   p1:num('evP1',10),p2:num('evP2',7),p3:num('evP3',5)};
  let msg;
- if(editingIndex!==null&&!events[editingIndex]){editingIndex=null;} /* entry deleted in another tab */
+ if(editingIndex!==null&&!events[editingIndex]){editingIndex=null;}
  if(editingIndex!==null){events[editingIndex]=obj;msg='Result updated — every open screen synced live.';}
  else{events.push(obj);msg='Result added — every open screen synced live.';}
  editingIndex=null;
@@ -944,7 +857,6 @@ setInterval(tickClock,1000);tickClock();
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 document.getElementById('evName').addEventListener('keydown',e=>{if(e.key==='Enter')saveEvent()});
 document.getElementById('s1').addEventListener('keydown',e=>{if(e.key==='Enter')saveEvent()});
-/* typing a custom name auto-switches the preset dropdown to "Custom" */
 document.getElementById('evName').addEventListener('input',()=>{
  const sel=document.getElementById('evPreset');
  const cur=PRESETS.find(p=>p.n===sel.value);
@@ -952,20 +864,13 @@ document.getElementById('evName').addEventListener('input',()=>{
   sel.value='__custom';document.getElementById('presetHint').style.display='none';
  }
 });
-/* settings → form sync */
 document.getElementById('pts1').addEventListener('input',()=>document.getElementById('evP1').value=document.getElementById('pts1').value);
 document.getElementById('pts2').addEventListener('input',()=>document.getElementById('evP2').value=document.getElementById('pts2').value);
 document.getElementById('pts3').addEventListener('input',()=>document.getElementById('evP3').value=document.getElementById('pts3').value);
-/* keyboard: L = LED toggle, Esc = close modal / exit LED */
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){
-  if(document.getElementById('modal').classList.contains('open')){closeModal();return;}
-  if(document.body.classList.contains('led'))setLED(false);
- }
- const typing=/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)||e.target.isContentEditable;
- if(!typing&&(e.key==='l'||e.key==='L')){setLED(!document.body.classList.contains('led'));}
+ if(e.key==='Escape'&&document.getElementById('modal').classList.contains('open'))closeModal();
 });
-/* school name sync across views + broadcast to other tabs */
+
 const savedSchool=localStorage.getItem('sportsmeet_school');
 if(savedSchool){document.querySelectorAll('[data-school]').forEach(el=>el.textContent=savedSchool);}
 document.querySelectorAll('[data-school]').forEach(el=>el.addEventListener('input',()=>{
@@ -976,14 +881,13 @@ document.querySelectorAll('[data-school]').forEach(el=>el.addEventListener('inpu
 }));
 
 load();
-save(); /* baseline so all tabs share the same data */
+save();
 fillSelects();
 updateStudentLabels();
 buildPresetOptions();
 render();
 const savedView=localStorage.getItem('sportsmeet_view');
 setView((savedView==='table'||savedView==='screen')?savedView:'screen');
-if(location.hash==='#led')setLED(true);
 </script>
 </body>
 </html>
